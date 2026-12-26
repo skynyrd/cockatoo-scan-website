@@ -67,7 +67,10 @@ for (const film of $$('.film')) {
   else {
     const go = () => {
       const r = way.getBoundingClientRect(), part = -r.top / (r.height - innerHeight)
-      stage.style.setProperty('--y', Math.min(1, Math.max(0, (part - .06) / .84)) * 104 - 2 + '%')
+      const y = Math.min(1, Math.max(0, (part - .06) / .84)) * 104 - 2
+      stage.style.setProperty('--y', y + '%')
+      // the lamp turns on when the desk is in place, and off before it reaches the words
+      stage.style.setProperty('--on', Math.min(1, Math.max(0, Math.min(part / .06, (86 - y) / 6))))
     }
     addEventListener('scroll', go, { passive: true })
     addEventListener('resize', go)

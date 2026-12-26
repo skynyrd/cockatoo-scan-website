@@ -263,15 +263,28 @@ section { position: relative; }
 
 .pass { height: 300vh; background: #000; color: #fff; }
 .stage {
-  --y: 0%; /* where the light is, set by js/page.js */
+  --y: 0%; /* where the light is and how bright, set by js/page.js */
+  --on: 1;
   position: sticky;
   top: 0;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
 }
-.stage img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.stage .before { clip-path: inset(var(--y) 0 0); }
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 75%; /* wide windows: the papers stay above the words */
+}
+.stage .before { /* the desk comes out of the dark and ends in it */
+  clip-path: inset(var(--y) 0 0);
+  -webkit-mask: linear-gradient(#0000, #000 9% 80%, #0000);
+  mask: linear-gradient(#0000, #000 9% 80%, #0000);
+}
 .beam {
   position: absolute;
   top: var(--y);
@@ -280,6 +293,7 @@ section { position: relative; }
   height: 4px;
   background: #fffbe6;
   box-shadow: 0 0 16px 4px #fff0b8, 0 10px 70px 16px rgba(255, 222, 120, .42);
+  opacity: var(--on);
   transform: translateY(-2px);
 }
 .beam::after {
@@ -642,6 +656,7 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .say { grid-template-columns: 1fr; gap: 10px; }
   .say p { font-size: 1rem; }
   .stage img { height: 74%; }
+  .stage .before { clip-path: inset(calc(var(--y) / .74) 0 0); } /* --y counts from the whole stage */
   .pass { height: 260vh; }
 
   .looks { padding-top: 92px; }

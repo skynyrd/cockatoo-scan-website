@@ -391,6 +391,8 @@ section { position: relative; }
 /* ---------- Find the page by a word on it ---------- */
 
 .clause {
+  --gap: clamp(50px, 9vh, 110px);
+  --room: 62px; /* beside the film, for the pause button */
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   gap: 0 5vw;
@@ -400,19 +402,20 @@ section { position: relative; }
 .clause .line {
   grid-column: 1/-1;
   max-width: 9.4em;
-  font: 700 clamp(2.7rem, 9.6vw, 12rem)/1.02 "Times New Roman", Tinos, "Liberation Serif", Times, serif;
+  font: 700 clamp(2.7rem, 9.2vw, 12rem)/1.02 "Times New Roman", Tinos, "Liberation Serif", Times, serif;
   letter-spacing: -.03em;
   text-wrap: balance;
 }
 mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inherit; }
-.reader {
+.reader { /* sits on the phone and reads the line */
   position: absolute;
-  top: clamp(20px, 7vh, 90px);
-  right: calc(var(--side) - 1vw);
+  grid-area: 1/1/2/-1;
+  right: calc(var(--room) + 14px - min(2.9vw, 51px));
+  bottom: calc(-1 * var(--gap) - 16px);
   width: clamp(120px, 25vw, 440px);
   transform: scaleX(-1);
 }
-.clause .film { order: 2; margin-top: clamp(50px, 9vh, 110px); }
+.clause .film { order: 2; justify-self: end; margin: var(--gap) var(--room) 0 0; }
 .clause .words { padding-bottom: 5vh; }
 
 /* ---------- Five languages ---------- */
@@ -528,6 +531,7 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   color: #000;
   font: 500 1.02rem/1.35 "Courier New", Courier, monospace;
   transform: rotate(-1.6deg);
+  clip-path: inset(0 0 2px);
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/calc(2 * var(--zig)) 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/calc(2 * var(--zig)) 100%;
 }
@@ -620,6 +624,7 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 @media (max-width: 1120px) {
   .film { margin-bottom: 56px; }
   .pp { right: -2px; bottom: -60px; }
+  .clause { --room: 0px; }
 }
 
 /* ---------- Phones ---------- */
@@ -648,8 +653,8 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .card .film { order: 2; }
 
   .clause .line { padding-top: 46vw; font-size: 15.4vw; }
-  .reader { top: 60px; right: auto; left: calc(var(--side) - 8px); width: 46vw; }
-  .clause .film { order: 3; margin-top: 10px; }
+  .reader { right: auto; left: -8px; bottom: calc(100% - 45.5vw); width: 46vw; } /* here it stands on the line */
+  .clause .film { order: 3; justify-self: center; margin: 10px 0 56px; }
 
   .tongues li button { padding: .16em 0; font-size: 7.3vw; }
   .tongues .film { margin-bottom: 0; }

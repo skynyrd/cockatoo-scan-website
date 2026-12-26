@@ -85,7 +85,7 @@ section { position: relative; }
   left: 0;
   right: 0;
   height: 40px;
-  background: url(../img/edge.webp) center top/2400px 46px;
+  background: url(../img/edge.webp) center top/max(100%, 2400px) 46px; /* one piece, also on the widest screens */
 }
 
 /* ---------- Menu ---------- */

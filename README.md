@@ -43,6 +43,8 @@ Then open <http://localhost:8000>. This small server cannot jump to a place insi
 
 ## Pictures and films
 
-The films and the phone pictures are the app itself, run with invented papers. The clean pages came out of its scanner. The desk and the cockatoo are drawn by a computer program. Never put a real document here.
+The films and the phone pictures are the app itself, run with invented papers. The clean pages came out of its scanner. The desk is drawn by a computer program. Never put a real document here.
+
+The cockatoo is the one on the app icon. `img/cockatoo.svg` has the same lines as `lib/brand/cockatoo.dart` in the app, with a black line around the white head. When the logo changes, change it here too. `img/moved.webp` is a copy that the photocopier of the site made while the bird moved.
 
 The typefaces are Special Gothic and Special Gothic Expanded One, © The Special Gothic Project Authors, under the SIL Open Font License (`fonts/OFL.txt`).

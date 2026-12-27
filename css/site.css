@@ -111,12 +111,13 @@ section { position: relative; }
 /* ---------- The first screen: js/copier.js copies it onto the canvas ---------- */
 
 .glass {
-  --across: 1; /* the light goes from left to right, and the bird sits beside the text */
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: clamp(20px, 3.4vh, 40px);
+  --across: 1; /* the light goes from left to right */
+  --size: min(18vw, 29vh); /* of the title */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: end;
+  gap: clamp(20px, 3.4vh, 40px) calc(.22 * var(--size));
+  position: relative;
   min-height: min(100vh, 1200px);
   min-height: min(100svh, 1200px);
   padding: 80px var(--side) clamp(22px, 4vh, 44px);
@@ -126,44 +127,60 @@ section { position: relative; }
   color: #fff;
   touch-action: pan-y;
 }
-.glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.glass .still { /* the bird is as tall as the two lines of the title and stands on the same line */
+  align-self: end;
+  width: auto;
+  height: calc(1.58 * var(--size));
+  max-width: none;
+  margin-bottom: calc(.075 * var(--size));
+  filter: brightness(.27) contrast(.73); /* in the dark, as in js/copier.js */
+}
 .glass h1 {
   position: relative;
   margin-left: -.04em;
-  font-size: min(15.2vw, 29vh);
+  color: #8f8f8f;
+  font-size: var(--size);
   line-height: .86;
   letter-spacing: 0;
 }
 .glass h1 span { display: block; width: max-content; }
 .glass h1 i { display: inline-block; width: 0; height: 0; } /* marks the foot of the letters */
-.glass .still {
-  position: absolute;
-  top: max(7vh, 66px);
-  right: -3vw;
-  width: auto;
-  height: 128%;
-  max-width: none;
-  transform: scaleX(-1);
-}
-.live h1 { color: transparent; }
-.live .still { display: none; }
 .lead {
   position: relative;
-  width: min(31em, 44vw);
+  grid-column: 2;
+  width: min(31em, 100%);
   color: #fff;
   mix-blend-mode: difference;
 }
 .soon { margin-top: .7em; font-weight: 700; }
-.copier {
-  position: absolute;
-  z-index: 3;
-  right: var(--side);
-  bottom: clamp(22px, 4vh, 44px);
+
+/* While it copies, the canvas shows letters and bird. Then the page itself does. */
+.live canvas { visibility: visible; }
+.live h1 { color: transparent; }
+.live .still { visibility: hidden; }
+.done { background: #fff; }
+.done h1 { color: #000; }
+.done .still { filter: none; }
+
+/* Without JavaScript nothing copies. The clean copy is there from the start. */
+@media (scripting: none) {
+  .glass { background: #fff; }
+  .glass h1 { color: #000; }
+  .glass .still { filter: none; }
+}
+
+.copier { /* below the bird */
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  grid-area: 2/1;
 }
 .copier p {
+  min-height: 2.42em;
   padding: .5em .8em;
   background: #000;
   color: #fff;
@@ -180,7 +197,7 @@ section { position: relative; }
   color: #000;
   font-weight: 700;
 }
-.live .copier button { display: block; }
+.live .copier button, .done .copier button { display: block; }
 .copier button:active { transform: scale(.96); }
 .copier button:focus-visible { box-shadow: 0 0 0 8px #fff; }
 
@@ -407,6 +424,7 @@ section { position: relative; }
 .clause {
   --gap: clamp(50px, 9vh, 110px);
   --room: 62px; /* beside the film, for the pause button */
+  --bird: clamp(110px, 15.5vw, 270px);
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   gap: 0 5vw;
@@ -424,9 +442,9 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 .reader { /* sits on the phone and reads the line */
   position: absolute;
   grid-area: 1/1/2/-1;
-  right: calc(var(--room) + 14px - min(2.9vw, 51px));
-  bottom: calc(-1 * var(--gap) - 16px);
-  width: clamp(120px, 25vw, 440px);
+  right: calc(var(--room) + (min(86vh, 860px) * .4613 - var(--bird)) / 2);
+  bottom: calc(9px - var(--gap));
+  width: var(--bird);
   transform: scaleX(-1);
 }
 .clause .film { order: 2; justify-self: end; margin: var(--gap) var(--room) 0 0; }
@@ -585,10 +603,10 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 .opening { position: relative; padding-bottom: clamp(56px, 11vh, 120px); }
 .opening img { /* it stands on the first line and looks at the title */
   position: absolute;
-  right: -1vw;
+  right: 0;
   bottom: 0;
   width: auto;
-  height: min(100% + var(--head) - 78px, 33vw);
+  height: min(100% - 1.1vw, 24.5vw, 400px);
   transform: scaleX(-1);
 }
 .opening.away img { transform: none; } /* on the privacy page it looks the other way */
@@ -616,21 +634,41 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 .go { display: inline-block; padding: .85em 1.35em; border-radius: 99px; background: var(--sun); color: #000; font-weight: 700; text-decoration: none; }
 .go:hover { text-decoration: underline; }
 
-/* ---------- Page not found ---------- */
+/* ---------- Page not found: the first screen after a copy that went wrong ---------- */
 
-.lost { position: relative; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: #fff; }
-.lost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; }
-.lost div { position: absolute; left: var(--side); bottom: clamp(26px, 6vh, 64px); width: 40vw; }
-.lost h1 { width: min-content; font-size: min(8.8vw, 24vh); line-height: .86; }
-.lost p { max-width: 17em; margin-top: 1.2em; }
+.lost { --size: min(15.4vw, 29vh); }
+.lost .still { height: calc(1.66 * var(--size)); margin-bottom: calc(.02 * var(--size)); }
 
-/* ---------- Taller than wide: the bird sits below the text, and the light comes from above ---------- */
+/* ---------- Taller than wide: the bird comes in from below, as on the app icon, and the light from above ---------- */
 
 @media (orientation: portrait) {
-  .glass { --across: 0; justify-content: flex-start; gap: 1.9vh; padding-top: calc(66px + 1.5vh); }
-  .glass h1 { font-size: min(25.5vw, 16.5vh); }
-  .glass .still { top: 52%; right: -16vw; height: 68%; }
-  .lead { width: min(31em, 100%); }
+  .glass {
+    --across: 0;
+    --size: min(33vw, 18vh);
+    grid-template: auto auto minmax(140px, 1fr)/minmax(0, 1fr);
+    align-content: stretch;
+    gap: 1.9vh;
+    padding: calc(66px + 1.5vh) var(--side) 0;
+  }
+  .glass h1 { grid-area: 1/1; }
+  .lead { grid-area: 2/1; }
+  .glass .still {
+    grid-area: 3/1;
+    height: 100%;
+    max-height: min(60vw, 36vh, 111vw - 202px); /* the button stays free */
+    margin: 0;
+    transform: translateY(6.5%);
+  }
+  .copier { grid-area: 3/1; place-self: end; align-items: flex-end; padding-bottom: clamp(18px, 3vh, 40px); }
+  .copier p { max-width: 8.4em; }
+  .lost { --size: min(21vw, 18vh); }
+  .lost .still { height: 100%; max-height: min(80vw, 44vh); margin: 0; }
+}
+
+/* ---------- A phone on its side ---------- */
+
+@media (orientation: landscape) and (max-height: 480px) {
+  .glass { --size: min(16vw, 25vh); padding-top: 62px; }
 }
 
 /* ---------- Tablets: the pause button has no room beside the film ---------- */
@@ -667,8 +705,8 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .sign .words, .clause .words { padding: 0; }
   .card .film { order: 2; }
 
-  .clause .line { padding-top: 46vw; font-size: 15.4vw; }
-  .reader { right: auto; left: -8px; bottom: calc(100% - 45.5vw); width: 46vw; } /* here it stands on the line */
+  .clause .line { padding-top: 38vw; font-size: 15.4vw; }
+  .reader { right: auto; left: 0; bottom: calc(100% - 38vw); width: 34vw; transform: none; } /* here it stands on the line */
   .clause .film { order: 3; justify-self: center; margin: 10px 0 56px; }
 
   .tongues li button { padding: .16em 0; font-size: 7.3vw; }
@@ -683,20 +721,14 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .page { --head: 92px; }
   .page h1 { font-size: 17vw; }
   .opening { padding: 0; }
-  .opening img { position: static; height: 58vw; margin: 12px 0 0 auto; }
+  .opening img { position: static; height: 42vw; margin: 22px 0 0 auto; }
 
-  .lost { --shot: min(66vh, 116vw); }
-  .lost img { inset: 0 0 auto; height: var(--shot); border-bottom: 2px solid; object-position: 92% 100%; }
-  .lost div { top: calc(var(--shot) + 26px); right: var(--side); bottom: auto; width: auto; }
-  .lost h1 { width: auto; font-size: 15.4vw; }
-  .lost p { max-width: none; margin-top: .9em; }
   .topic { grid-template-columns: 1fr; }
   .topic dl > div { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
   .soon { font-size: min(1em, 4.1vw); }
-  .copier { bottom: 18px; flex-direction: column; align-items: flex-end; gap: 10px; } /* beside the face of the bird */
   .top nav [href="./"] { display: none; } /* the name goes there too */
 }
 

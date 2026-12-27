@@ -297,7 +297,7 @@ const byHand = async () => {
   removeEventListener('pointermove', moved)
   if (whole) {
     show(-1, true)
-    tell(hand.way > 40 ? 'You moved.' : 'You held still.')
+    tell(hand.way > 40 ? 'You moved. Arty.' : 'You held still. Boring.')
   }
 }
 

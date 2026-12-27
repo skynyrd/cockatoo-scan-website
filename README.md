@@ -37,6 +37,9 @@ Then open <http://localhost:8000>. This small server cannot jump to a place insi
 ## Words
 
 - Plain English and short sentences. "Colour" and "Grey", as in the app.
+- Relaxed, the way you would tell a friend. A mild swear word now and then is fine, a strong one gets a star: "Sh*t-free phone scanner."
+- No jokes about what the privacy policy promises, about payments or about what the app can do: the facts stay exact.
+- The stores have their own texts, in the repository of the app. No swear words there.
 - "One-time fee" for the payment. No price: the stores show it.
 - "No ads. No hustle. No subscription. No b*llshit."
 - The site only says what the app can do. When the app changes, change the page and the film.

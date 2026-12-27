@@ -5,12 +5,17 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const $ = (selector, root = document) => root.querySelector(selector)
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
 
+/** Tells [then] whether the element is in view, each time this changes.
+    A busy phone reports several moments at once: the last one counts. */
+const watch = (element, options, then) =>
+  new IntersectionObserver((all, o) => then(all.at(-1).isIntersecting, o), options).observe(element)
+
 /** Calls [then] once, when [part] of the element is in view. */
-const arrives = (element, part, then) => new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting) return
+const arrives = (element, part, then) => watch(element, { threshold: part }, (seen, o) => {
+  if (!seen) return
   o.disconnect()
   then()
-}, { threshold: part }).observe(element)
+})
 
 /* ---------- Films ----------
    Loaded when they come near, playing while they are seen, with a pause button.
@@ -44,8 +49,8 @@ for (const film of $$('.film')) {
   film.append(button)
   button.onclick = () => hold(!held)
   video.addEventListener('ended', () => { wait = setTimeout(() => { video.currentTime = 0; go() }, 1600) })
-  if (!calm) new IntersectionObserver(([e]) => { if (e.isIntersecting) load() }, { rootMargin: '90% 0px' }).observe(film)
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; go() }, { threshold: .3 }).observe(film)
+  if (!calm) watch(film, { rootMargin: '90% 0px' }, near => { if (near) load() })
+  watch(film, { threshold: .3 }, now => { seen = now; go() })
 
   const list = $(`[data-follow="${film.id}"]`)
   if (!list) continue

@@ -313,7 +313,7 @@ else {
 }
 
 again.onclick = byHand
-new IntersectionObserver(([e]) => { seen = e.isIntersecting }).observe(box)
+new IntersectionObserver(all => { seen = all.at(-1).isIntersecting }).observe(box)
 
 let width = innerWidth
 addEventListener('resize', () => {

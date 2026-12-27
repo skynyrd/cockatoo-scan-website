@@ -67,7 +67,9 @@ const lay = () => {
   const at = picture.getBoundingClientRect(), left = (at.left - frame.left) * D, top = (at.top - frame.top) * D
   tall = at.height
   bird = { image: sheet(at.width * D + 1, tall * D + 1), x: Math.floor(left), y: Math.floor(top) }
-  bird.image.getContext('2d').drawImage(picture, left - bird.x, top - bird.y, at.width * D, tall * D)
+  const b = bird.image.getContext('2d'), x = left - bird.x
+  if (new DOMMatrix(getComputedStyle(picture).transform).a < 0) b.setTransform(-1, 0, 0, 1, 2 * x + at.width * D, 0) // it looks to the left
+  b.drawImage(picture, x, top - bird.y, at.width * D, tall * D)
 
   // In the dark they are only just there.
   darkType = shade(type, '#8f8f8f', 1)

@@ -112,7 +112,7 @@ section { position: relative; }
 
 .glass {
   --across: 1; /* the light goes from left to right */
-  --size: min(8.4vw, 17vh, 190px); /* of the title */
+  --size: min((100vw - 2 * var(--side)) / 14.95, 190px); /* of the title: one line from edge to edge */
   display: grid;
   grid-template: 1fr auto/minmax(0, 1fr) auto;
   gap: clamp(20px, 3.4vh, 40px);
@@ -127,23 +127,28 @@ section { position: relative; }
   touch-action: pan-y;
 }
 .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
-.glass h1, .glass .still { grid-area: 1/1/2/3; align-self: end; }
-.glass .still { /* the bird stands on the last word, in the gap that the shorter word above leaves */
+.glass h1, .glass .still { grid-area: 1/1/2/3; }
+.glass .still { /* the bird sits in the corner at the top and looks at the page */
+  align-self: start;
+  justify-self: end;
   width: auto;
-  height: calc(1.6 * var(--size));
+  height: min(24vh, 280px);
   max-width: none;
-  margin: 0 0 calc(.612 * var(--size)) calc(6.5 * var(--size));
+  margin-top: min(3vh, 30px);
+  transform: scaleX(-1);
   filter: brightness(.27) contrast(.73); /* in the dark, as in js/copier.js */
 }
 .glass h1 {
+  align-self: end;
   position: relative;
   margin-left: -.04em;
   color: #8f8f8f;
   font-size: var(--size);
   line-height: .86;
   letter-spacing: 0;
+  white-space: nowrap;
 }
-.glass h1 span { display: block; width: max-content; }
+.glass h1 span { display: inline-block; }
 .glass h1 i { display: inline-block; width: 0; height: 0; } /* marks the foot of the letters */
 .lead {
   position: relative;
@@ -688,29 +693,33 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 /* ---------- Page not found: the first screen after a copy that went wrong ---------- */
 
 .lost { --size: min(11vw, 22vh, 250px); }
-.lost .still { height: calc(1.2 * var(--size)); margin-left: calc(1.35 * var(--size)); }
 
-/* ---------- Taller than wide: the bird stands on top of the title, and the light comes from above ---------- */
+/* ---------- Taller than wide: everything in the middle, the bird at the top, and the light comes from above ---------- */
 
 @media (orientation: portrait) {
   .glass {
     --across: 0;
     --size: min(10vw, 11vh);
-    grid-template: 1fr auto auto/minmax(0, 1fr);
+    grid-template: 1fr auto auto auto/minmax(0, 1fr);
+    justify-items: center;
     gap: 2.4vh;
     padding: 80px var(--side) clamp(18px, 3vh, 40px);
   }
-  .glass h1, .glass .still { grid-area: 1/1; }
-  .glass .still { height: calc(3 * var(--size)); margin-left: calc(6 * var(--size)); }
+  .glass .still { grid-area: 1/1; place-self: center; height: 18vh; margin: 0; transform: none; }
+  .glass h1 { grid-area: 2/1; margin: 0; }
+  .glass h1 span { display: block; width: max-content; margin-inline: auto; }
+  .lead { text-align: center; text-wrap: balance; }
+  .copier { align-items: center; }
   .copier p { white-space: nowrap; } /* a second line would push the title up while it copies */
-  .lost { --size: min(16vw, 15vh); }
-  .lost .still { height: calc(1.6 * var(--size)); margin-left: calc(1.5 * var(--size)); }
+  .lost { --size: min(14vw, 13vh); }
+  .lost h1 span { display: inline-block; }
 }
 
 /* ---------- A phone on its side ---------- */
 
 @media (orientation: landscape) and (max-height: 480px) {
-  .glass { --size: min(8.4vw, 20vh); padding-top: 62px; }
+  .glass { padding-top: 62px; }
+  .glass .still { margin-top: 0; }
 }
 
 /* ---------- Tablets: the pause button has no room beside the film ---------- */

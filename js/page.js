@@ -100,19 +100,27 @@ for (const film of $$('.film')) {
   for (const b of buttons) b.onclick = () => { open = open === b.dataset.look ? null : b.dataset.look; set() }
 }
 
-/* ---------- The signature writes itself ---------- */
-if (!calm) {
-  const name = $('.name'), strokes = $$('path', name), seconds = [.9, 1.5, .19]
-  for (const s of strokes) { s.style.strokeDashoffset = 1.0005; s.style.opacity = 0 }
-  arrives(name, .45, () => {
+/* ---------- The pen: rings around four differences, and a signature ----------
+   A stroke is [lines, seconds, easing]. Its lines are drawn at the same time. */
+const pen = (paper, strokes) => {
+  for (const s of strokes.flatMap(([lines]) => lines)) { s.style.strokeDashoffset = 1.0005; s.style.opacity = 0 }
+  arrives(paper, .45, () => {
     let delay = 0
-    strokes.forEach((s, i) => {
-      const duration = seconds[i] * 1000
-      s.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay, fill: 'forwards' })
-      s.animate([{ strokeDashoffset: 1.0005 }, { strokeDashoffset: 0 }], { duration, delay, easing: i === 1 ? 'cubic-bezier(.35,.1,.6,1)' : 'ease-in-out', fill: 'forwards' })
+    for (const [lines, seconds, easing = 'ease-in-out'] of strokes) {
+      const duration = seconds * 1000
+      for (const s of lines) {
+        s.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay, fill: 'forwards' })
+        s.animate([{ strokeDashoffset: 1.0005 }, { strokeDashoffset: 0 }], { duration, delay, easing, fill: 'forwards' })
+      }
       delay += duration + 130
-    })
+    }
   })
+}
+if (!calm) {
+  const numbers = $$('.spot li use')
+  pen($('.theirs'), $$('.ink g').flatMap((g, i) => [[[$('path', g)], .5], [[$('use', g), numbers[i]], .22]]))
+  const [sam, ortega, bar] = $$('.name path')
+  pen($('.name'), [[[sam], .9], [[ortega], 1.5, 'cubic-bezier(.35,.1,.6,1)'], [[bar], .19]])
 }
 
 /* ---------- Five languages ----------

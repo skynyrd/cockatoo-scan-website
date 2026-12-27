@@ -303,12 +303,14 @@ const byHand = async () => {
 
 /* ---------- Start ---------- */
 
-await Promise.allSettled([document.fonts.load('80px "Gothic Wide"', 'Hold still.'), picture.decode()])
+// The small text decides where the title lies, so its letters must be here as well.
+const letters = ['80px "Gothic Wide"', '16px Gothic', '700 16px Gothic'].map(f => document.fonts.load(f))
+await Promise.allSettled([...letters, picture.decode()])
 if (calm) rest()
 else {
+  box.classList.add('live')
   lay()
   show(0, false)
-  box.classList.add('live')
   open()
 }
 

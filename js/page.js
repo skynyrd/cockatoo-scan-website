@@ -123,37 +123,6 @@ if (!calm) {
   pen($('.name'), [[[sam], .9], [[ortega], 1.5, 'cubic-bezier(.35,.1,.6,1)'], [[bar], .19]])
 }
 
-/* ---------- Five languages ----------
-   The light goes over the phone, and the words are in another language. */
-{
-  const part = $('.tongues'), screen = $('.screen', part), light = $('.light', part)
-  const buttons = $$('button', part)
-  let now = 'en', touched = false
-
-  const speak = code => {
-    if (code === now) return
-    now = code
-    for (const b of buttons) b.setAttribute('aria-pressed', b.lang === code)
-    const next = $(`img[lang="${code}"]`, screen)
-    next.loading = 'eager'
-    screen.insertBefore(next, light) // the last picture lies on top
-    if (calm) return
-    const time = { duration: 640, easing: 'cubic-bezier(.45,.05,.4,1)' }
-    next.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], time)
-    light.animate([{ top: '0%', opacity: 1 }, { top: '100%', opacity: 1 }], time)
-  }
-  for (const b of buttons) b.onclick = () => { touched = true; speak(b.lang) }
-
-  // Once through the list, for those who do not know that it can be touched.
-  if (!calm) arrives(screen, .5, async () => {
-    for (const code of ['tr', 'de', 'es', 'fr', 'en']) {
-      await new Promise(done => setTimeout(done, 1500))
-      if (touched) return
-      speak(code)
-    }
-  })
-}
-
 /* ---------- The crest opens in the middle of a word ---------- */
 if (!calm) {
   const star = $('.star')

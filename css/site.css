@@ -76,6 +76,7 @@ button {
 section { position: relative; }
 .black { background: var(--black); color: #fff; }
 .white { background: #fff url(../img/dust.webp) 0 0/560px; color: #000; }
+.white + .white { margin-top: -1px; } /* or the black page shows between them as a thin line */
 
 /* The torn-off edge where a white sheet begins under a black one. */
 .black + .white::before, .pass + .white::before {
@@ -212,7 +213,7 @@ section { position: relative; }
   width: min(100%, min(86vh, 860px) * .4613);
   aspect-ratio: 393/852;
 }
-.film video, .screen, .film > img {
+.film video, .film > img {
   width: 100%;
   height: 100%;
   border-radius: 11.6%/5.35%;
@@ -506,50 +507,6 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 .clause .film { order: 2; justify-self: end; margin: var(--gap) var(--room) 0 0; }
 .clause .words { padding-bottom: 5vh; }
 
-/* ---------- Five languages ---------- */
-
-.tongues {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 4vw;
-  align-items: center;
-  padding: clamp(90px, 15vh, 170px) var(--side);
-}
-.tongues .words { display: grid; }
-.tongues ul {
-  order: -1;
-  margin: 0 0 clamp(26px, 5vh, 56px);
-  padding: 0;
-  list-style: none;
-}
-.tongues li button {
-  display: flex;
-  align-items: baseline;
-  gap: .4em;
-  padding: .09em 0;
-  color: #7c7c7c;
-  font: 400 min(4.7vw, 6rem)/1.06 var(--wide);
-  letter-spacing: -.012em;
-  white-space: nowrap;
-  transition: color .3s;
-}
-.tongues li span { font: 400 max(1rem, .2em)/1 Gothic, sans-serif; letter-spacing: 0; }
-.tongues li button:hover { color: #b9b9b9; }
-.tongues li button[aria-pressed=true] { color: #fff; }
-.tongues h2 { font: 700 1em/1.42 Gothic, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; }
-.tongues .words h2 + ul + p { margin: 0; }
-.screen { position: relative; overflow: hidden; }
-.screen img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.light {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: #fffbe6;
-  box-shadow: 0 0 14px 4px #fff0b8, 0 0 60px 26px rgba(255, 210, 31, .5);
-  opacity: 0;
-}
-
 /* ---------- Everything we know about you ---------- */
 
 .blank {
@@ -609,27 +566,6 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
 .star path:nth-child(4) { --a: -144deg; }
 .star path:nth-child(5) { --a: -72deg; }
 .star.shut path { transform: rotate(0deg) scale(.8); }
-
-.receipt {
-  --zig: 9px;
-  justify-self: center;
-  width: min(100%, 27em);
-  padding: 2.6em 1.6em 3em;
-  background: #fff url(../img/dust.webp) 0 0/420px;
-  color: #000;
-  font: 500 1.02rem/1.35 "Courier New", Courier, monospace;
-  transform: rotate(-1.6deg);
-  clip-path: inset(0 0 2px);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/calc(2 * var(--zig)) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100%/calc(2 * var(--zig)) 100%;
-}
-.receipt > p { text-align: center; }
-.receipt .shop { font-size: 1.3em; font-weight: 700; }
-.receipt dl { display: grid; gap: .5em; margin: 1.4em 0 0; padding: .9em 0; border-block: 2px dashed; }
-.receipt dl div, .receipt li { display: flex; justify-content: space-between; align-items: end; gap: 1.4em; }
-.receipt dd { margin: 0; font-weight: 700; white-space: nowrap; }
-.receipt ul { display: grid; gap: .2em; margin: 0 0 1.4em; padding: .9em 0; border-bottom: 2px dashed; list-style: none; }
-.receipt li::after { content: "0.00"; }
 
 /* ---------- The last lines ---------- */
 
@@ -737,8 +673,8 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .brand { font-size: .92rem; }
   .lead { font-size: 1.04rem; line-height: 1.36; }
 
-  .takes, .looks, .sign, .card, .clause, .tongues, .price { grid-template-columns: minmax(0, 1fr); gap: 44px; }
-  .takes, .card, .tongues, .price { padding-block: 84px; }
+  .takes, .looks, .sign, .card, .clause, .price { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .takes, .card, .price { padding-block: 84px; }
   .film { width: min(76vw, 340px); }
 
   .spot { --phone: min((100vw - 2 * var(--side)) / 2.37, 300px); grid-template-columns: auto auto; justify-content: center; row-gap: 44px; padding-block: 84px 76px; }
@@ -765,9 +701,6 @@ mark { margin: 0 -.06em; padding: 0 .06em; background: var(--sun); color: inheri
   .clause .line { padding-top: 38vw; font-size: 15.4vw; }
   .reader { right: auto; left: 0; bottom: calc(100% - 38vw); width: 34vw; transform: none; } /* here it stands on the line */
   .clause .film { order: 3; justify-self: center; margin: 10px 0 56px; }
-
-  .tongues li button { padding: .16em 0; font-size: 7.3vw; }
-  .tongues .film { margin-bottom: 0; }
 
   .blank { grid-template-columns: 1fr; gap: 16px; }
   .nothing { min-height: 42vh; }

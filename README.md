@@ -13,13 +13,15 @@ The site of Cockatoo Scan, a document scanner for iPhone and Android. Plain HTML
 
 ## Publish
 
-GitHub Pages serves the `main` branch as it is.
+GitHub Pages serves the `main` branch as it is, at <https://cockatooscan.counterbeat.com.au>. Every push to `main` updates it. The app and the store pages link to `support.html` and `privacy.html` at this address, so keep these names.
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment** choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-3. After a minute or two the site is at <https://skynyrd.github.io/cockatoo-scan-website/>.
+The address depends on three things:
 
-Every push to `main` updates it. The app and the store pages link to `support.html` and `privacy.html` at this address, so keep these names.
+- **The file `CNAME`** in this repository. It holds the address and nothing else.
+- **The DNS of `counterbeat.com.au`**, at VentraIP: a `CNAME` record with the hostname `cockatooscan` and the value `skynyrd.github.io`. If the site ever leaves GitHub Pages, delete this record first, or somebody else can put a site there.
+- **Settings → Pages** in this repository: **Deploy from a branch**, `main`, `/ (root)`, and **Enforce HTTPS** turned on.
+
+The old address, `https://skynyrd.github.io/cockatoo-scan-website/`, sends every visitor to the same page here. Older builds of the app still link to it, so do not rename this repository.
 
 ## See it on your computer
 
@@ -32,7 +34,6 @@ Then open <http://localhost:8000>. This small server cannot jump to a place insi
 ## When the app is in the stores
 
 - Replace the line "Coming soon to the App Store and Google Play" with the two store links. It stands in `index.html` twice, and in the footers of `support.html` and `privacy.html`. Search for `class="soon"`.
-- With a domain of your own, change the address in the `<head>` of the pages and the `<base>` line in `404.html`.
 
 ## Words
 

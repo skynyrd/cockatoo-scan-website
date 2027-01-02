@@ -305,6 +305,10 @@ const byHand = async () => {
 
 /* ---------- Start ---------- */
 
+// Safari can run this file before the style sheet is here. Then nothing has its size or its place yet.
+const css = document.querySelector('link[rel=stylesheet]')
+if (!css.sheet) await new Promise(done => { css.onload = done })
+
 // The small text decides where the title lies, so its letters must be here as well.
 const letters = ['80px "Gothic Wide"', '16px Gothic', '700 16px Gothic'].map(f => document.fonts.load(f))
 await Promise.allSettled([...letters, picture.decode()])
